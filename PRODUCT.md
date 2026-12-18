@@ -66,7 +66,7 @@ Four mechanisms a neighboring embedded extension could not truthfully copy:
 
 ## Operating Context
 
-- Ships as a single VS Code extension, version `0.6.0`, distributed via the
+- Ships as a single VS Code extension, version `0.8.0`, distributed via the
   Marketplace and as a `.vsix`.
 - **Shell:** one Activity Bar container, *Alp IDE*, with native tree views
   (`src/views/`: `setup`, `workspaces`, `projects`, `sdk`, `build`), a status
@@ -81,8 +81,10 @@ Four mechanisms a neighboring embedded extension could not truthfully copy:
   `E1M_MODULES` in `src/ideHub/projectScaffold.ts` —
   `alif-ensemble`: `E1M-AEN301`, `E1M-AEN401`, `E1M-AEN501`, `E1M-AEN601`,
   `E1M-AEN701`, `E1M-AEN801`, `E1M-AEN803`;
-  `renesas-rzv2n`: `E1M-V2N101`, `E1M-V2N102`, `E1M-V2N103`;
-  `renesas-rzv2n-deepx`: `E1M-V2M101`, `E1M-V2M102`, `E1M-V2M103`.
+  `renesas-rzv2n`: `E1M-V2N101`, `E1M-V2N102`, `E1M-V2N103`, `E1M-V2N104`,
+  `E1M-V2N105`, `E1M-V2N106`;
+  `renesas-rzv2n-deepx`: `E1M-V2M101`, `E1M-V2M102`, `E1M-V2M103`,
+  `E1M-V2M104`, `E1M-V2M105`, `E1M-V2M106`.
 - **Dependencies on other extensions:** `extensionDependencies` are
   `redhat.vscode-yaml` and `marus25.cortex-debug`; `extensionPack` adds
   `ms-vscode.cpptools` and `vadimcn.vscode-lldb`.
@@ -93,7 +95,7 @@ Four mechanisms a neighboring embedded extension could not truthfully copy:
 
 ## Capabilities and Constraints
 
-- **Pinned CLI:** `SUPPORTED_CLI_VERSION = "0.7.0"` (`src/alpCli/service.ts`)
+- **Pinned CLI:** `SUPPORTED_CLI_VERSION = "0.8.0"` (`src/alpCli/service.ts`)
   — the GA of the line that carries `tan model zoo`/`add` (tan-cli#1338),
   per-entry artifact provenance on `missingPrerequisites[]` (tan-cli#1066) and
   two newly frozen issue codes. The Renesas `CONFIG_ALP_SDK_CHIP_NONE` fix

@@ -126,12 +126,15 @@ test("posixLoginShellCommand scrubs through `env -u`, which every login shell ca
   assert.equal(command, "exec env -u ALP_FLASH_FORCE '/usr/bin/env'");
   assert.doesNotMatch(command, /\bunset\b/, "fish has no `unset`");
   // Executed, not just compared: `env -u` must exist on this host's env.
-  const out = execFileSync("/bin/sh", ["-c", command], {
-    env: { PATH: process.env.PATH, ALP_FLASH_FORCE: "1", KEEP: "x" },
-    encoding: "utf8",
-  });
-  assert.doesNotMatch(out, /ALP_FLASH_FORCE/);
-  assert.match(out, /KEEP=x/);
+  // The command targets a POSIX login shell; win32 has no /bin/sh to run it on.
+  if (process.platform !== "win32") {
+    const out = execFileSync("/bin/sh", ["-c", command], {
+      env: { PATH: process.env.PATH, ALP_FLASH_FORCE: "1", KEEP: "x" },
+      encoding: "utf8",
+    });
+    assert.doesNotMatch(out, /ALP_FLASH_FORCE/);
+    assert.match(out, /KEEP=x/);
+  }
   assert.throws(
     () => posixLoginShellCommand("/opt/tan", [], undefined, ["X; rm"]),
     /not an environment variable name/,

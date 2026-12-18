@@ -67,7 +67,8 @@ Select the target E1M module from the grouped list:
 - **Alif Ensemble** — E1M-AEN801, AEN803, AEN301, AEN401, AEN501, AEN601,
   AEN701
 - **Renesas RZ/V2N** — E1M-V2N101, V2N102, V2N103, V2M101 (+ DEEPX DX-M1),
-  V2M102, V2M103
+  V2M102, V2M103; on the N48 silicon (GPU + ISP + security): V2N104, V2N105,
+  V2N106, V2M104, V2M105, V2M106
 
 The selected module determines the `som.sku` value written to `board.yaml`.
 
@@ -166,7 +167,7 @@ Palette (`"when": "false"`, #525). The commands are still registered, but nothin
 in the GUI reaches them, so there is no step here to follow on a first run.
 Restoring the surface is tracked as #524.
 
-The CLI it shells is no longer the gap. The pinned `tan` (0.7.0)
+The CLI it shells is no longer the gap. The pinned `tan` (0.8.0)
 implements all nine `model` subcommands — `build`, `doctor`, `check`, `list`,
 `zoo`, `add`, `prep`, `run` and `ab` (tan-cli#674). The panel calls
 `build`, which compiles and packages the `models:` entries of `board.yaml` into
